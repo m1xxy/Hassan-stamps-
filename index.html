@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan Stamps | Premium Self-Inking Stamps</title>
+    
+    <!-- SEO & Meta -->
+    <meta name="description" content="Pakistan's leading importer of premium self-inking stamps. Order custom stamps directly via WhatsApp.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        ios: {
+                            blue: '#007AFF',
+                            blueHover: '#0056b3',
+                            bg: '#F2F2F7',
+                            card: '#FFFFFF',
+                            text: '#1C1C1E',
+                            subtext: '#8E8E93',
+                            border: '#E5E5EA',
+                            green: '#34C759'
+                        }
+                    },
+                    boxShadow: {
+                        'ios': '0 4px 24px rgba(0, 0, 0, 0.06)',
+                        'ios-lg': '0 10px 40px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #F2F2F7;
+            color: #1C1C1E;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F2F2F7; }
+        ::-webkit-scrollbar-thumb { background: #C7C7CC; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8E8E93; }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .main-img-container img { transition: transform 0.3s ease; }
+        .main-img-container:hover img { transform: scale(1.05); }
+
+        .view-hidden { display: none !important; }
+
+        input[type="file"]::file-selector-button {
+            border: none;
+            background: #007AFF;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-right: 12px;
+            font-weight: 500;
+        }
+        input[type="file"]::file-selector-button:hover { background: #0056b3; }
+        
+        #image-preview-container {
+            display: none;
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #E5E5EA;
+            position: relative;
+        }
+        #image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            background-color: #fff;
+        }
+        #remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 glass transition-all duration-300 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="navigateToHome()">
+                    <div class="w-8 h-8 bg-ios-blue text-white rounded-lg flex items-center justify-center font-bold text-xl shadow-sm">H</div>
+                    <span class="font-bold text-xl tracking-tight text-ios-text hidden sm:block">Hassan Stamps</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center" id="nav-links">
+                    <a href="#featured" onclick="navigateToHome()" class="text-sm font-medium text-ios-text hover:text-ios-blue transition-colors">Catalog</a>
+                    <a href="#contact" onclick="navigateToHome()" class="text-sm font-medium text-ios-text hover:text-ios-blue transition-colors">Contact</a>
+                </div>
+
+                <!-- Back Button -->
+                <button id="nav-back-btn" onclick="navigateToHome()" class="hidden bg-ios-bg text-ios-text px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HOME VIEW ================= -->
+    <div id="home-view" class="w-full transition-opacity duration-500">
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+            <div id="hero-canvas"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 pointer-events-none">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-center lg:text-left gs-reveal pointer-events-auto">
+                        <div class="inline-block bg-blue-50 text-ios-blue px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-6 shadow-sm border border-blue-100">
+                            Premium B2B & Retail Importer
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-bold tracking-tight text-ios-text mb-6 leading-tight">
+                            Leave Your Mark <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-ios-blue to-blue-400">With Precision.</span>
+                        </h1>
+                        <p class="text-lg text-ios-subtext mb-8 max-w-lg mx-auto lg:mx-0 font-light leading-relaxed">
+                            Order high-durability stamps for your office, bank, or business. Select a product, build your design, and submit instantly via WhatsApp.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#featured" class="bg-ios-blue text-white px-8 py-4 rounded-full font-medium text-lg hover:bg-ios-blueHover transition-all shadow-ios hover:shadow-ios-lg transform hover:-translate-y-1 text-center">
+                                View Products
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block h-[500px]"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="featured" class="py-20 bg-ios-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 gs-reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold text-ios-text mb-4 tracking-tight">Our Premium Catalog</h2>
+                    <p class="text-ios-subtext max-w-2xl mx-auto">Select a product to view sizes, upload your artwork, and place an order.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                    <!-- Products injected via JS -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= FULL PRODUCT VIEW ================= -->
+    <div id="product-view" class="view-hidden w-full bg-white pt-24 pb-20 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Breadcrumbs -->
+            <nav class="flex text-sm text-ios-subtext mb-8" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                    <li class="inline-flex items-center">
+                        <a href="#" onclick="navigateToHome(event)" class="hover:text-ios-blue transition-colors">Home</a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
+                            <span class="hover:text-ios-blue transition-colors cursor-pointer" onclick="navigateToHome(event)">Catalog</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
+                            <span class="text-ios-text font-medium" id="pv-breadcrumb-title">Product Name</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Left: Image Gallery -->
+                <div class="flex flex-col gap-4">
+                    <div class="main-img-container bg-ios-bg rounded-3xl p-8 flex items-center justify-center aspect-square border border-ios-border shadow-sm overflow-hidden">
+                        <img id="pv-main-img" src="" alt="Product" class="w-full h-full object-cover mix-blend-multiply rounded-xl shadow-lg">
+                    </div>
+                    <!-- Thumbnails -->
+                    <div class="grid grid-cols-3 gap-4" id="pv-thumbnails">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Product Details & Order Form -->
+                <div class="flex flex-col">
+                    <span id="pv-category" class="text-sm font-bold uppercase text-ios-blue tracking-wider mb-2">Category</span>
+                    <h1 id="pv-title" class="text-4xl lg:text-5xl font-bold text-ios-text mb-4 tracking-tight">Product Title</h1>
+                    
+                    <div class="text-3xl font-bold text-ios-text mb-6 pb-6 border-b border-ios-border" id="pv-price">Rs. 0</div>
+                    <p id="pv-desc" class="text-ios-subtext text-lg leading-relaxed mb-8">Detailed product description.</p>
+
+                    <!-- Specifications Quick View -->
+                    <div class="bg-ios-bg rounded-2xl p-6 mb-8 border border-ios-border">
+                        <h3 class="font-semibold text-ios-text mb-4"><i class="fa-solid fa-circle-info text-ios-blue mr-2"></i> Quick Specs</h3>
+                        <table class="w-full text-sm text-left">
+                            <tbody id="pv-specs">
+                                <!-- Injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Custom Stamp Designer Box -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 mb-8 border border-blue-100 shadow-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-ios-blue text-white w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-ios-text text-lg mb-1">Create Your Own Design First!</h3>
+                                <p class="text-sm text-ios-subtext mb-4">Don't have a logo yet? Use this free online constructor to design your stamp, save the image, and upload it below.</p>
+                                <a href="https://mystampready.com/en/constructor/" target="_blank" class="inline-flex items-center gap-2 bg-white border border-ios-border px-4 py-2 rounded-lg text-sm font-bold text-ios-text hover:text-ios-blue hover:border-ios-blue transition-all shadow-sm">
+                                    Open Design Tool <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <form id="pv-order-form" class="space-y-6 mt-auto bg-white p-6 rounded-2xl shadow-ios border border-ios-border relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-ios-blue to-blue-300"></div>
+                        <h3 class="font-bold text-xl text-ios-text mb-4">Place Your Order</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-ios-text mb-2">Ink Color</label>
+                                <select id="pv-ink" class="w-full bg-ios-bg border border-ios-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-ios-blue outline-none transition-all">
+                                    <option value="Blue">Blue</option>
+                                    <option value="Black">Black</option>
+                                    <option value="Red">Red</option>
+                                    <option value="Green">Green</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-ios-text mb-2">Quantity</label>
+                                <input type="number" id="pv-qty" min="1" value="1" class="w-full bg-ios-bg border border-ios-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-ios-blue outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ios-text mb-2">Upload Your Finished Design</label>
+                            <div class="flex items-center gap-4">
+                                <input type="file" id="pv-file" accept="image/png, image/jpeg, image/jpg" class="w-full text-sm text-ios-subtext">
+                            </div>
+                            
+                            <!-- Image Preview -->
+                            <div id="image-preview-container">
+                                <img id="image-preview" src="" alt="Preview">
+                                <div id="remove-image" onclick="clearImageUpload()"><i class="fa-solid fa-xmark text-xs"></i></div>
+                            </div>
+                            
+                            <!-- Explicit Instruction block -->
+                            <div class="mt-3 bg-yellow-50 border border-yellow-200 rounded-lg p-3 flex gap-3 items-start">
+                                <i class="fa-solid fa-circle-exclamation text-yellow-600 mt-0.5"></i>
+                                <p class="text-xs text-yellow-800 leading-relaxed">
+                                    <strong>Important:</strong> After clicking order, WhatsApp will open. 
+                                    <u>Please paste or attach your design directly UNDER the message in WhatsApp!</u> Our system will copy it automatically.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ios-text mb-2">Extra Notes / Typed Text</label>
+                            <textarea id="pv-notes" rows="2" class="w-full bg-ios-bg border border-ios-border rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-ios-blue outline-none transition-all" placeholder="Any specific requirements..."></textarea>
+                        </div>
+
+                        <button type="button" onclick="processAndSubmitOrder()" id="submit-btn" class="w-full bg-ios-green text-white font-bold text-lg py-4 rounded-xl hover:bg-green-600 transition-all shadow-md flex justify-center items-center gap-2 transform active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> Proceed to WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-white border-t border-ios-border pt-16 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-ios-blue text-white rounded-lg flex items-center justify-center font-bold text-xl">H</div>
+                        <span class="font-bold text-xl tracking-tight text-ios-text">Hassan Stamps</span>
+                    </div>
+                    <p class="text-ios-subtext text-sm leading-relaxed mb-6">
+                        Premium importer of self-inking and heavy-duty stamps in Pakistan. Direct B2B & Retail supply via WhatsApp.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-ios-text mb-6">Head Office</h4>
+                    <ul class="space-y-4 text-sm text-ios-subtext">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-ios-blue"></i>
+                            <span>Main Stamp Market,<br>Gujranwala, Pakistan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-ios-blue"></i>
+                            <span>0320 7171575</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-ios-text mb-6">Connect Instantly</h4>
+                    <a href="https://wa.me/923207171575" target="_blank" class="inline-flex items-center gap-2 bg-ios-bg border border-ios-border px-6 py-3 rounded-xl text-ios-text hover:border-ios-green hover:text-ios-green transition-all shadow-sm">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> Message on WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-ios-border pt-8 text-center flex flex-col md:flex-row justify-between items-center text-xs text-ios-subtext">
+                <p>© 2026 Hassan Stamps. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Guaranteed Quality. Nationwide Delivery.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        // --- Product Database ---
+        const products = [
+            {
+                id: 's842',
+                title: 'Hassan S-842',
+                category: 'Self-Inking Text Stamp',
+                desc: 'Our flagship self-inking stamp. Designed for standard corporate texts, addresses, and multi-line names. The smooth push-mechanism ensures a clean, identical print every single time.',
+                price: 'Rs. 1,200',
+                img: 'https://images.unsplash.com/photo-1588610531551-789a44c9b19e?auto=format&fit=crop&q=80&w=800', 
+                thumbs: [
+                    'https://images.unsplash.com/photo-1568227451458-732386411511?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1620287114175-96152b115688?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1588610531551-789a44c9b19e?auto=format&fit=crop&q=80&w=300'
+                ],
+                specs: {
+                    'Imprint Size': '14 x 38 mm',
+                    'Lines of Text': 'Up to 4 lines optimally',
+                    'Body Color': 'Black / Blue base',
+                    'Durability': '10,000+ prints per pad'
+                }
+            },
+            {
+                id: 'd300',
+                title: 'Hassan D-300',
+                category: 'Heavy-Duty Date Stamp',
+                desc: 'Built for banks and high-volume offices. Features a heavy metal core wrapped in impact-resistant polymer. The date bands rotate smoothly and click into place perfectly.',
+                price: 'Rs. 1,850',
+                img: 'https://images.unsplash.com/photo-1614030424754-24d0eec91f63?auto=format&fit=crop&q=80&w=800',
+                thumbs: [
+                    'https://images.unsplash.com/photo-1614030424754-24d0eec91f63?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1554757388-348df804d9e0?auto=format&fit=crop&q=80&w=300'
+                ],
+                specs: {
+                    'Date Height': '4 mm',
+                    'Date Format': 'DD-MMM-YYYY',
+                    'Frame Material': 'Steel & Polymer',
+                    'Ink Pad': 'Bi-color (Blue/Red) support'
+                }
+            },
+            {
+                id: 'r542',
+                title: 'Hassan R-542',
+                category: 'Official Round Stamp',
+                desc: 'The universal standard for official company seals, bank stamps, and governmental authorizations. Includes a snap-on bottom cap to protect your desk and preserve ink.',
+                price: 'Rs. 1,500',
+                img: 'https://images.unsplash.com/photo-1557002664-cda3bb63073e?auto=format&fit=crop&q=80&w=800',
+                thumbs: [
+                    'https://images.unsplash.com/photo-1557002664-cda3bb63073e?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1604514588533-3118ee44199c?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&q=80&w=300'
+                ],
+                specs: {
+                    'Diameter': '42 mm',
+                    'Shape': 'Perfect Round',
+                    'Cap Included': 'Yes',
+                    'Usage': 'Corporate Seals & Logos'
+                }
+            },
+            {
+                id: 'n60',
+                title: 'Hassan N-60',
+                category: 'Automatic Numbering',
+                desc: 'Essential 6-digit automatic numbering machine for serializing documents, tickets, and receipts. Die-cast metal body guarantees lifetime durability.',
+                price: 'Rs. 2,200',
+                img: 'https://images.unsplash.com/photo-1579762593175-20226054cad0?auto=format&fit=crop&q=80&w=800',
+                thumbs: [
+                    'https://images.unsplash.com/photo-1579762593175-20226054cad0?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1604608685121-657788a876bf?auto=format&fit=crop&q=80&w=300',
+                    'https://images.unsplash.com/photo-1509315703195-529879416a7d?auto=format&fit=crop&q=80&w=300'
+                ],
+                specs: {
+                    'Digits': '6 Rotating Bands',
+                    'Actions': 'Repeat, Consecutive, 2x, 3x',
+                    'Material': 'Full Steel Body',
+                    'Ink Type': 'Oil-based Included'
+                }
+            }
+        ];
+
+        let currentProduct = null;
+        let uploadedImageBlob = null; 
+
+        // --- Render UI ---
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            products.forEach((prod, index) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-[2rem] border border-ios-border p-6 shadow-sm hover:shadow-ios-lg transition-all duration-300 group gs-reveal cursor-pointer flex flex-col h-full';
+                card.style.transitionDelay = `${index * 50}ms`;
+                card.onclick = () => navigateToProduct(prod.id);
+                
+                card.innerHTML = `
+                    <div class="product-image-container bg-ios-bg rounded-2xl aspect-square mb-6 flex items-center justify-center relative overflow-hidden">
+                        <img src="${prod.img}" alt="${prod.title}" class="product-image w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+                            <span class="bg-white text-ios-text text-sm font-semibold px-6 py-3 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">Select Product</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col flex-grow">
+                        <span class="text-xs text-ios-blue font-semibold uppercase mb-1">${prod.category}</span>
+                        <h3 class="text-xl font-bold text-ios-text mb-2">${prod.title}</h3>
+                        <div class="mt-auto pt-4 flex justify-between items-center border-t border-gray-100">
+                            <span class="text-lg font-bold text-ios-text">${prod.price}</span>
+                            <div class="w-8 h-8 rounded-full bg-ios-bg flex items-center justify-center text-ios-blue group-hover:bg-ios-blue group-hover:text-white transition-colors">
+                                <i class="fa-solid fa-arrow-right -rotate-45 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- Navigation ---
+        function navigateToProduct(productId) {
+            const prod = products.find(p => p.id === productId);
+            if(!prod) return;
+            currentProduct = prod;
+
+            history.pushState({ page: 'product', id: productId }, '', `#product-${productId}`);
+
+            document.getElementById('pv-title').textContent = prod.title;
+            document.getElementById('pv-breadcrumb-title').textContent = prod.title;
+            document.getElementById('pv-category').textContent = prod.category;
+            document.getElementById('pv-desc').textContent = prod.desc;
+            document.getElementById('pv-price').textContent = prod.price;
+            document.getElementById('pv-main-img').src = prod.img;
+
+            const specsTbody = document.getElementById('pv-specs');
+            specsTbody.innerHTML = '';
+            for (const [key, value] of Object.entries(prod.specs)) {
+                specsTbody.innerHTML += `
+                    <tr class="border-b border-ios-border last:border-0">
+                        <td class="py-3 text-ios-subtext">${key}</td>
+                        <td class="py-3 font-medium text-right text-ios-text">${value}</td>
+                    </tr>
+                `;
+            }
+
+            const thumbsContainer = document.getElementById('pv-thumbnails');
+            thumbsContainer.innerHTML = '';
+            prod.thumbs.forEach(thumbSrc => {
+                thumbsContainer.innerHTML += `
+                    <div class="aspect-square bg-ios-bg rounded-xl overflow-hidden border border-ios-border cursor-pointer hover:border-ios-blue transition-colors">
+                        <img src="${thumbSrc}" class="w-full h-full object-cover">
+                    </div>
+                `;
+            });
+
+            document.getElementById('pv-order-form').reset();
+            clearImageUpload();
+
+            document.getElementById('home-view').classList.add('view-hidden');
+            document.getElementById('product-view').classList.remove('view-hidden');
+            document.getElementById('nav-links').classList.add('hidden');
+            document.getElementById('nav-back-btn').classList.remove('hidden');
+            document.getElementById('nav-back-btn').classList.add('flex');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateToHome(e) {
+            if(e) e.preventDefault();
+            history.pushState({ page: 'home' }, '', '#');
+            
+            document.getElementById('product-view').classList.add('view-hidden');
+            document.getElementById('home-view').classList.remove('view-hidden');
+            document.getElementById('nav-links').classList.remove('hidden');
+            document.getElementById('nav-links').classList.add('md:flex');
+            document.getElementById('nav-back-btn').classList.add('hidden');
+            document.getElementById('nav-back-btn').classList.remove('flex');
+            
+            currentProduct = null;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.page === 'product') {
+                navigateToProduct(event.state.id);
+            } else {
+                navigateToHome();
+            }
+        });
+
+        // --- File Upload & Magic Copy ---
+        const fileInput = document.getElementById('pv-file');
+        const previewContainer = document.getElementById('image-preview-container');
+        const previewImg = document.getElementById('image-preview');
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadedImageBlob = file;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    previewImg.src = event.target.result;
+                    previewContainer.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function clearImageUpload() {
+            fileInput.value = '';
+            uploadedImageBlob = null;
+            previewContainer.style.display = 'none';
+            previewImg.src = '';
+        }
+
+        async function copyImageToClipboard(file) {
+            try {
+                const bitmap = await createImageBitmap(file);
+                const canvas = document.createElement('canvas');
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(bitmap, 0, 0);
+                
+                canvas.toBlob(async (blob) => {
+                    try {
+                        const item = new ClipboardItem({ "image/png": blob });
+                        await navigator.clipboard.write([item]);
+                    } catch (err) {
+                        console.error("Clipboard write failed:", err);
+                    }
+                }, 'image/png');
+            } catch (err) {
+                console.error("Conversion failed:", err);
+            }
+        }
+
+        async function processAndSubmitOrder() {
+            if (!currentProduct) return;
+            const btn = document.getElementById('submit-btn');
+            
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-2xl"></i> Processing...`;
+            btn.classList.add('opacity-80', 'pointer-events-none');
+
+            let hasImage = false;
+            if (uploadedImageBlob) {
+                hasImage = true;
+                await copyImageToClipboard(uploadedImageBlob);
+            }
+
+            const ink = document.getElementById('pv-ink').value;
+            const qty = document.getElementById('pv-qty').value;
+            const notes = document.getElementById('pv-notes').value;
+            
+            let message = `*New Order from Website*\n\n`;
+            message += `*Product:* ${currentProduct.title}\n`;
+            message += `*Quantity:* ${qty}\n`;
+            message += `*Ink Color:* ${ink}\n`;
+            message += `*Estimated Total:* ${currentProduct.price} x ${qty}\n\n`;
+            
+            if (notes.trim() !== '') {
+                message += `*Notes / Text:*\n${notes}\n\n`;
+            }
+
+            if (hasImage) {
+                // Explicit instruction inside the message for the user
+                message += `*(PLEASE PASTE OR SEND YOUR DESIGN IMAGE RIGHT UNDER THIS MESSAGE!)*\n`;
+            }
+
+            const whatsappNumber = "923207171575";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            setTimeout(() => {
+                btn.innerHTML = `<i class="fa-brands fa-whatsapp text-2xl"></i> Proceed to WhatsApp`;
+                btn.classList.remove('opacity-80', 'pointer-events-none');
+                
+                if (hasImage) {
+                    alert("✨ Your design is copied! \n\nWhen WhatsApp opens, tap the chat box and press 'PASTE' to attach your design UNDER the order message.");
+                }
+                
+                window.open(whatsappURL, '_blank');
+            }, 800);
+        }
+
+        // --- Init ---
+        window.onload = () => {
+            renderProducts();
+            
+            gsap.registerPlugin(ScrollTrigger);
+            gsap.utils.toArray('.gs-reveal').forEach(function(elem) {
+                gsap.from(elem, {
+                    scrollTrigger: { trigger: elem, start: "top 85%", toggleActions: "play none none none" },
+                    y: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out"
+                });
+            });
+
+            initRealisticThreeJSStamp();
+
+            if(window.location.hash.startsWith('#product-')) {
+                const pid = window.location.hash.replace('#product-', '');
+                navigateToProduct(pid);
+            } else {
+                history.replaceState({ page: 'home' }, '', '#');
+            }
+        };
+
+        // --- Highly Realistic Three.js Stamp Model ---
+        const initRealisticThreeJSStamp = () => {
+            const container = document.getElementById('hero-canvas');
+            if(!container) return;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            const stampGroup = new THREE.Group();
+
+            // Materials
+            const darkPlastic = new THREE.MeshStandardMaterial({ color: 0x1A1A1A, roughness: 0.4, metalness: 0.1 });
+            const bluePlastic = new THREE.MeshStandardMaterial({ color: 0x0056b3, roughness: 0.2, metalness: 0.1 });
+            const clearPlastic = new THREE.MeshPhysicalMaterial({
+                color: 0xffffff, roughness: 0.1, transmission: 0.9, thickness: 0.2, transparent: true, opacity: 0.6
+            });
+
+            // 1. Curved Top Handle
+            const handleTopGeo = new THREE.CylinderGeometry(0.8, 0.8, 2.6, 32);
+            handleTopGeo.rotateZ(Math.PI / 2);
+            const handleTop = new THREE.Mesh(handleTopGeo, bluePlastic);
+            handleTop.position.y = 4.2;
+            handleTop.scale.z = 0.8; // Flatten depth
+            handleTop.castShadow = true;
+
+            const handleBaseGeo = new THREE.BoxGeometry(2.6, 0.8, 1.28);
+            const handleBase = new THREE.Mesh(handleBaseGeo, bluePlastic);
+            handleBase.position.y = 3.8;
+            handleBase.castShadow = true;
+
+            // 2. Main Body (Dark Plastic)
+            const bodyGeo = new THREE.BoxGeometry(2.5, 1.8, 1.3);
+            const body = new THREE.Mesh(bodyGeo, darkPlastic);
+            body.position.y = 2.5;
+            body.castShadow = true;
+
+            // 3. Brand Label (Hassan Stamps Sticker)
+            const canvasTex = document.createElement('canvas');
+            canvasTex.width = 512; canvasTex.height = 256;
+            const ctx = canvasTex.getContext('2d');
+            
+            // White background with blue border
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 512, 256);
+            ctx.lineWidth = 10; ctx.strokeStyle = '#007AFF'; ctx.strokeRect(5, 5, 502, 246);
+            
+            // Text
+            ctx.fillStyle = '#007AFF'; 
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.font = 'bold 60px Inter, sans-serif'; ctx.fillText('HASSAN', 256, 110);
+            ctx.font = '30px Inter, sans-serif'; ctx.letterSpacing = "6px"; ctx.fillText('S T A M P S', 256, 170);
+            
+            const logoTexture = new THREE.CanvasTexture(canvasTex);
+            logoTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            const labelMaterial = new THREE.MeshStandardMaterial({ map: logoTexture, roughness: 0.5 });
+            
+            const labelGeo = new THREE.BoxGeometry(2.3, 1.2, 0.05);
+            const label = new THREE.Mesh(labelGeo, labelMaterial);
+            // Positioned exactly on the front face of the body
+            label.position.set(0, 2.6, 0.66);
+
+            // 4. Clear U-Frame Base (Left, Right, Bottom Ring)
+            const legGeo = new THREE.BoxGeometry(0.2, 2.2, 1.4);
+            const leftLeg = new THREE.Mesh(legGeo, clearPlastic);
+            leftLeg.position.set(-1.25, 0.5, 0);
+            const rightLeg = new THREE.Mesh(legGeo, clearPlastic);
+            rightLeg.position.set(1.25, 0.5, 0);
+            
+            const ringFront = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.15, 0.15), clearPlastic);
+            ringFront.position.set(0, -0.5, 0.625);
+            const ringBack = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.15, 0.15), clearPlastic);
+            ringBack.position.set(0, -0.5, -0.625);
+
+            // 5. Inner Mechanism / Ink Pad holder
+            const mechGeo = new THREE.BoxGeometry(2.1, 1.0, 1.1);
+            const mechanism = new THREE.Mesh(mechGeo, darkPlastic);
+            mechanism.position.y = 0.9;
+            mechanism.castShadow = true;
+
+            // Assemble Stamp
+            stampGroup.add(handleTop, handleBase, body, label, leftLeg, rightLeg, ringFront, ringBack, mechanism);
+
+            // Positioning
+            if(window.innerWidth > 1024) {
+                stampGroup.position.set(4, -1.5, 0);
+                stampGroup.rotation.y = -0.3; 
+            } else {
+                stampGroup.position.set(0, -0.5, 0);
+                stampGroup.scale.set(0.65, 0.65, 0.65);
+            }
+            scene.add(stampGroup);
+
+            // Lighting for Realistic Gloss
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            dirLight.position.set(5, 10, 7);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            const fillLight = new THREE.DirectionalLight(0x007AFF, 0.3); // Slight blue bounce
+            fillLight.position.set(-5, 0, -5);
+            scene.add(fillLight);
+
+            camera.position.z = 10;
+
+            // Animation
+            let time = 0;
+            const animate = () => {
+                requestAnimationFrame(animate);
+                if(!document.getElementById('home-view').classList.contains('view-hidden')) {
+                    time += 0.01;
+                    stampGroup.rotation.y = Math.sin(time * 0.5) * 0.2 - 0.2;
+                    stampGroup.position.y = (window.innerWidth > 1024 ? -1.5 : -0.5) + Math.sin(time * 2) * 0.05;
+                    renderer.render(scene, camera);
+                }
+            };
+            animate();
+
+            // Responsiveness
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                if(window.innerWidth > 1024) {
+                    stampGroup.position.set(4, -1.5, 0);
+                    stampGroup.scale.set(1, 1, 1);
+                } else {
+                    stampGroup.position.set(0, -0.5, 0);
+                    stampGroup.scale.set(0.65, 0.65, 0.65);
+                }
+            });
+        };
+    </script>
+</body>
+</html>
